@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finite Automaton Maze</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Left Panel: Controls -->
+        <aside class="panel controls-panel">
+            <div class="header">
+                <h1>FA Maze Escape</h1>
+                <p>Learn Deterministic Finite Automata</p>
+            </div>
+            
+            <div class="level-select">
+                <button class="btn level-btn active" data-size="3">Easy (3x3)</button>
+                <button class="btn level-btn" data-size="5">Medium (5x5)</button>
+                <button class="btn level-btn" data-size="8">Hard (8x8)</button>
+            </div>
+            
+            <div class="stats-card">
+                <div class="stat"><span>Moves:</span> <span id="movesCount">0</span></div>
+                <div class="stat"><span>Time:</span> <span id="timerDisplay">0.0s</span></div>
+            </div>
+            
+            <div class="d-pad">
+                <button class="dir-btn" id="btn-up">↑</button>
+                <div class="pad-row">
+                    <button class="dir-btn" id="btn-left">←</button>
+                    <button class="dir-btn" id="btn-down">↓</button>
+                    <button class="dir-btn" id="btn-right">→</button>
+                </div>
+            </div>
+            <p class="hint">Use buttons or Arrow keys to transition between states.</p>
+        </aside>
+
+        <!-- Center Panel: Maze -->
+        <main class="panel maze-panel">
+            <div id="mazeContainer" class="maze-container">
+                <div id="gridElement" class="grid"></div>
+                <!-- The player layer floats over the grid -->
+                <div id="playerElement" class="player"></div>
+            </div>
+        </main>
+
+        <!-- Right Panel: Educational Log -->
+        <aside class="panel edu-panel">
+            <h2>Automaton Log</h2>
+            <div class="state-monitor">
+                <div class="label">Current State</div>
+                <div id="currentState" class="state-value">q0</div>
+                <div id="coordState" class="coord-value">(0, 0)</div>
+            </div>
+            
+            <div class="log-container">
+                <div class="log-header">Transition History</div>
+                <ul id="transitionLog" class="log-list">
+                    <!-- Logs generated in JS -->
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Modal for Win State -->
+    <div id="winModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="icon-success">✔️</div>
+            <h2>String Accepted by Automaton!</h2>
+            <p>Your input sequence of deterministic transitions explicitly successfully navigated the automata to the accepting state.</p>
+            <div class="modal-stats">
+                <p>Total Moves: <span id="finalMoves"></span></p>
+                <p>Time Taken: <span id="finalTime"></span></p>
+            </div>
+            <button id="restartBtn" class="btn btn-primary">Try Another Tape Input</button>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="toast hidden">
+        Invalid Transition! Wall detected.
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
